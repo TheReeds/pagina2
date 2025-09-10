@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodología de Planeación Cibernética | Análisis de Tesis Doctoral</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0066cc;
+            --accent: #ff6b35;
+            --dark: #000000;
+            --dark-secondary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+
+            height: 100vh;
+        }
+
+        /* Slide container */
+        .slide-container {
+            height: 100vh;
+            width: 100vw;
+    
+            overflow: hidden;
+        }
+
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background: radial-gradient(ellipse at center, #001122 0%, #000000 70%);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Slide content */
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* Background effects */
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%2300d4ff;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%23000000;stop-opacity:0" /></radialGradient></defs><circle cx="500" cy="500" r="400" fill="url(%23grad1)" /></svg>') center/cover;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Typography */
+        .slide-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8)); }
+        }
+
+        .slide-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide-text {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Content sections */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .content-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            text-align: left;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* List styles */
+        .concept-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .concept-item {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-item:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .concept-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .concept-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .slide-nav {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slide-counter {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Special slide layouts */
+        .intro-slide .slide-content {
+            position: relative;
+        }
+
+        .intro-slide .robot-container {
+            position: absolute;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.3;
+        }
+
+        .intro-slide .robot {
+            width: 200px;
+            height: 280px;
+            position: relative;
+            animation: robotFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        /* Methodology visualization */
+        .methodology-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-box {
+            background: var(--gradient-accent);
+            color: var(--dark);
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .flow-arrow {
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--accent);
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(5px); }
+        }
+
+        .flow-step:last-child .flow-arrow {
+            display: none;
+        }
+
+        /* Results visualization */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-card {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .result-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: particleFloat 10s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Author citation */
+        .author-info {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Problem analysis layout */
+        .problem-analysis {
+            text-align: left;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .problem-section {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .problem-section h3 {
+            color: var(--accent);
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .problem-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .problem-list li {
+            background: rgba(0, 212, 255, 0.1);
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 2rem 1rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .methodology-flow {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                display: none;
+            }
+            
+            .nav-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .slide-nav {
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="slide-nav">
+        <div class="logo">CyberSys</div>
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">10</span>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prev-btn" onclick="previousSlide()">← Anterior</button>
+        <button class="nav-btn" id="next-btn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <!-- Slide Container -->
+    <div class="slide-container">
+        <!-- Slide 1: Introducción General -->
+        <div class="slide active intro-slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-1"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Metodología de Planeación Cibernética</h1>
+                <p class="slide-subtitle">Análisis de Tesis Doctoral - UNAM</p>
+                <p class="slide-text">
+                    Análisis detallado de la investigación doctoral sobre metodología para la planeación cibernética 
+                    en pequeñas unidades manufactureras universitarias, aplicada al Centro de Ciencias Aplicadas 
+                    y Desarrollo Tecnológico de la UNAM.
+                </p>
+                <div class="author-info">
+                    <strong>Autor:</strong> Carlos Alfonso Rojas Rodríguez<br>
+                    <strong>Director:</strong> Dr. Felipe Lara Rosano<br>
+                    <strong>Codirector:</strong> Dr. Ovsei Gelman Muravchik<br>
+                    <strong>Institución:</strong> Universidad Nacional Autónoma de México<br>
+                    <strong>Programa:</strong> Doctorado en Ingeniería (Planeación)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introducción a la Cibernética -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-2"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Introducción a la Cibernética</h1>
+                <p class="slide-subtitle">Fundamentos Históricos y Conceptuales</p>
+                
+                <div class="concept-list">
+                    <div class="concept-item">
+                        <div class="concept-title">Origen Histórico</div>
+                        <div class="concept-desc">Norbert Wiener (1940s): "Ciencia del control y comunicación en el animal y la máquina" - Colaboración con J.H. Biguelow y Arturo Rosenblueth.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Concepto de Retroalimentación</div>
+                        <div class="concept-desc">Información del comportamiento de una máquina en estado anterior para ajustar su operación actual - Aplicable a sistemas vivos y artificiales.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Sistemas de Control</div>
+                        <div class="concept-desc">La cibernética se ocupa de los procesos de dirección de sistemas dinámicos, también llamados sistemas de control.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Cibernética Organizacional</div>
+                        <div class="concept-desc">Campo de desarrollo para la administración y ciencias sociales - Aplicación en gestión de organizaciones complejas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Gestión Cibernética -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-3"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Gestión Bajo Enfoque Cibernético</h1>
+                <p class="slide-subtitle">Modalidades de Control Organizacional</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="card-title">Subsistemas Organizacionales</h3>
+                        <p class="card-text">
+                            <strong>Subsistema de Gestión:</strong> Funciones de corrección y planeación para organizar, regular y controlar.<br><br>
+                            <strong>Subsistema Productivo:</strong> Actividades productivas necesarias para lograr los propósitos organizacionales.
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Gestión Correctiva</h3>
+                        <p class="card-text">
+                            <strong>Característica:</strong> Gestión situacional que mantiene el objeto conducido en estado dado.<br>
+                            <strong>Método:</strong> Acciones inmediatas según situaciones presentadas.<br>
+                            <strong>Base:</strong> Información disponible y experiencia del decisor.
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Gestión Planificada</h3>
+                        <p class="card-text">
+                            <strong>Característica:</strong> Establece estado futuro deseado como objetivo a largo plazo.<br>
+                            <strong>Método:</strong> Identificación, selección y organización de actividades.<br>
+                            <strong>Finalidad:</strong> Contribuir al logro de objetivos estratégicos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Problema de Investigación -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-4"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Problema de Investigación</h1>
+                <p class="slide-subtitle">Problemática Identificada en la Tesis</p>
+                
+                <div class="problem-analysis">
+                    <div class="problem-section">
+                        <h3>Problema Principal</h3>
+                        <p>Pequeñas unidades manufactureras universitarias que carecen de metodologías científicas adecuadas para identificar, plantear y resolver sus problemas básicos de gestión y operación en un entorno de constantes cambios.</p>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h3>Problemas Específicos</h3>
+                        <ul class="problem-list">
+                            <li><strong>Gestión Reactiva:</strong> Insuficiencia de intentos empíricos que han ocasionado daño - Necesidad de enfoques con bases científicas</li>
+                            <li><strong>Ausencia de Literatura:</strong> Inexistencia de trabajos científicos específicos para resolver problemas puntuales de este tipo de organizaciones</li>
+                            <li><strong>Incapacidad Adaptativa:</strong> Falta de mecanismos para crecer paralelamente al avance tecnológico siendo eficaces y eficientes</li>
+                            <li><strong>Identificación de Fines:</strong> Prioridad en identificar fines organizacionales y problemas para su realización</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h3>Contexto de Aplicación</h3>
+                        <p>La Unidad de Producción del CCADET-UNAM presenta interés institucional para aumentar eficacia y eficiencia en operaciones productivas, constituyendo un caso ideal para validación metodológica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Objetivo de Investigación -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-5"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Objetivo de Investigación</h1>
+                <p class="slide-subtitle">Propósito Central del Estudio</p>
+                
+                <div class="content-card" style="max-width: 900px; margin: 2rem auto; text-align: center;">
+                    <h3 class="card-title">Objetivo General</h3>
+                    <p class="card-text" style="font-size: 1.2rem; text-align: center; font-weight: 500;">
+                        "Desarrollar una <strong>metodología para la planeación cibernética</strong> en pequeñas unidades manufactureras, 
+                        pertenecientes a universidades y otras instituciones académicas, <strong>validada en la Unidad de Producción 
+                        del Centro de Ciencias Aplicadas y Desarrollo Tecnológico de la UNAM</strong>, que sea capaz de identificar, 
+                        plantear y resolver los problemas básicos de la unidad."
+                    </p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="card-title">Alcance Metodológico</h3>
+                        <p class="card-text">
+                            • Identificación sistemática de problemas<br>
+                            • Planteamiento estructurado de soluciones<br>
+                            • Resolución basada en principios cibernéticos<br>
+                            • Aplicación práctica y validación empírica
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Contribución Esperada</h3>
+                        <p class="card-text">
+                            • Metodología científica replicable<br>
+                            • Base conceptual sólida para gestión<br>
+                            • Herramientas prácticas de planeación<br>
+                            • Validación en contexto universitario real
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Marco Teórico -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-6"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Marco Teórico</h1>
+                <p class="slide-subtitle">Fundamentos Conceptuales de la Investigación</p>
+                
+                <div class="concept-list">
+                    <div class="concept-item">
+                        <div class="concept-title">Planeación (Ackoff, 1981)</div>
+                        <div class="concept-desc">"El diseño de un futuro deseable y la invención de métodos para llegar a él" - Orientada al futuro, requiere decisiones interdependientes antes de la acción.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Tipología de Planeación</div>
+                        <div class="concept-desc"><strong>Interactivismo:</strong> Integra pasado, presente y futuro como aspectos inseparables. Busca "aprender a aprender" y adaptarse exitosamente.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Pensamiento de Sistemas</div>
+                        <div class="concept-desc">Sistema como conjunto de partes interdependientes donde la conducta de una parte afecta al todo y las conductas son interdependientes.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Enfoque de Sistemas</div>
+                        <div class="concept-desc">Construcción por <strong>composición</strong> (elementos→sistema) y <strong>descomposición funcional</strong> (sistema→subsistemas→partes→elementos).</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Concepto de Problema</div>
+                        <div class="concept-desc">Conflicto entre estado real y estado deseado de un sistema. Clasificación: problemas de entorno, humanización y autocontrol.</div>
+                    </div>
+                    
+                    <div class="concept-item">
+                        <div class="concept-title">Eficacia y Eficiencia</div>
+                        <div class="concept-desc"><strong>Eficacia:</strong> Correspondencia entre cursos de acción y objetivos. <strong>Eficiencia:</strong> Correspondencia entre recursos, acciones y objetivos.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Metodología -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-7"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Metodología</h1>
+                <p class="slide-subtitle">Sistema de Planeación Cibernética</p>
+                
+                <div class="content-card" style="max-width: 900px; margin: 2rem auto;">
+                    <h3 class="card-title">Enfoque Metodológico</h3>
+                    <p class="card-text">
+                        <strong>Tipo:</strong> Investigación de sistemas suaves mediante "observación controlada"<br>
+                        <strong>Método:</strong> Descomposición funcional (Lara-Rosano)<br>
+                        <strong>Validación:</strong> Evaluación de mejoras obtenidas tras implementación
+                    </p>
+                </div>
+                
+                <div class="methodology-flow">
+                    <div class="flow-step">
+                        <div class="flow-box">A. Planeación<br>de Fines</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Análisis entorno, Visión/Misión, Estado futuro, Objetivos, Definición objeto estudio
+                        </p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-box">B. Diagnóstico</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Situación actual, Planteamiento de problemas
+                        </p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-box">C. Planeación<br>de Medios</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Identificación medios, Planeación operativa
+                        </p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                </div>
+                
+                <div class="methodology-flow">
+                    <div class="flow-step">
+                        <div class="flow-box">D. Evaluación<br>de Medios</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Por experimentación, Por modelos
+                        </p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-box">E. Planeación<br>de Recursos</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Suministros, Personal, Financiera
+                        </p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="flow-box">F. Implementación<br>y Control</div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Actividades/tiempos, Red PERT, Control
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Aplicación y Resultados Teóricos -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-8"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Aplicación del Método</h1>
+                <p class="slide-subtitle">Caso: Unidad de Producción CCADET-UNAM</p>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-number">01</div>
+                        <div class="result-title">Análisis del Entorno</div>
+                        <div class="result-desc">
+                            <strong>Oportunidades:</strong> Nichos mercado UNAM, RIE, apoyo CTIC<br>
+                            <strong>Amenazas:</strong> Productos extranjeros competitivos, pérdida imagen<br>
+                            <strong>Fortalezas:</strong> Personal capacitado, apoyo directivo<br>
+                            <strong>Debilidades:</strong> Maquinaria obsoleta, falta control
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-number">02</div>
+                        <div class="result-title">Definición del Objeto</div>
+                        <div class="result-desc">
+                            <strong>Constructo del Sistema:</strong> Subsistema de gestión (Jefatura, PCP) y subsistema de operación (Manufactura)<br>
+                            <strong>Relaciones:</strong> Información y ejecución entre niveles<br>
+                            <strong>Entorno:</strong> Laboratorios, Normalización, Control Calidad, Almacén
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-number">03</div>
+                        <div class="result-title">Identificación de Problemas</div>
+                        <div class="result-desc">
+                            • Falta procedimientos para costeo<br>
+                            • Ausencia estructura administrativa<br>
+                            • Inexistencia secciones Normalización y Control Calidad<br>
+                            • Desorden en procesos manufactura<br>
+                            • Falta planes desarrollo
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-number">04</div>
+                        <div class="result-title">Soluciones Propuestas</div>
+                        <div class="result-desc">
+                            <strong>Táctica 1:</strong> Proceso producción intermitente/taller<br>
+                            <strong>Táctica 2:</strong> Nueva estructura orgánica + manual ISO 9001:2000<br>
+                            <strong>Recursos:</strong> Personal, materiales, modelo financiero<br>
+                            <strong>Control:</strong> Red PERT, programación, seguimiento
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Resultados Prácticos -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-9"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Resultados Prácticos</h1>
+                <p class="slide-subtitle">Transformaciones Realizadas en la Unidad</p>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="card-title">Reorganización Física</h3>
+                        <p class="card-text">
+                            <strong>4 Líneas de Producción:</strong><br>
+                            • Mecánica de precisión<br>
+                            • Metal mecánica (pailería)<br>
+                            • Conformado en plástico<br>
+                            • Carpintería<br><br>
+                            <strong>Distribución optimizada</strong> según flujo de materiales y especialización técnica.
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Procesos Mejorados</h3>
+                        <p class="card-text">
+                            • <strong>Proceso intermitente implementado</strong><br>
+                            • Control de avance y consumo materiales<br>
+                            • Registro tiempos y movimientos<br>
+                            • Determinación costos producción<br>
+                            • Procedimientos documentados<br>
+                            • Inicio sistema calidad ISO 9000-2000
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Estructura Organizacional</h3>
+                        <p class="card-text">
+                            <strong>Nueva organización:</strong><br>
+                            • Jefatura Unidad Producción<br>
+                            • Oficina Planificación y Control<br>
+                            • Jefe de Manufactura<br>
+                            • Secretaría<br><br>
+                            <strong>Funciones definidas</strong> según norma ISO 9001:2000
+                        </p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3 class="card-title">Control y Medición</h3>
+                        <p class="card-text">
+                            • Estadísticas de producción<br>
+                            • Medición eficacia y eficiencia<br>
+                            • Registro sistemático procesos<br>
+                            • Mejora relaciones laborales<br>
+                            • Sistema información gestión<br>
+                            • Evaluación continua resultados
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusiones y Validación -->
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="particles" id="particles-10"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">Conclusiones</h1>
+                <p class="slide-subtitle">Validación de la Metodología</p>
+                
+                <div class="problem-analysis">
+                    <div class="problem-section">
+                        <h3>Validación Metodológica</h3>
+                        <p>La metodología de planeación cibernética demostró ser efectiva para identificar, plantear y resolver problemas básicos de pequeñas unidades manufactureras universitarias, transformando una gestión reactiva en una planificada y sistemática.</p>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h3>Contribuciones Principales</h3>
+                        <ul class="problem-list">
+                            <li><strong>Paradigma Integrado:</strong> Uso del enfoque sistémico y cibernético como paradigmas metodológicos en conceptualización de unidades manufactureras</li>
+                            <li><strong>Metodología Cognitiva:</strong> Aplicación de metodología moderna del proceso de obtención de conocimiento para identificación de problemas</li>
+                            <li><strong>Factibilidad Demostrada:</strong> Viabilidad del proyecto de planeación cibernética en contexto universitario real</li>
+                            <li><strong>Escalabilidad:</strong> Metodología extensible a organizaciones más grandes por su carácter general</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h3>Logros Específicos</h3>
+                        <ul class="problem-list">
+                            <li>Transformación de gestión reactiva a planificada</li>
+                            <li>Mejora eficiencia operativa medible</li>
+                            <li>Estructura organizacional coherente</li>
+                            <li>Procesos documentados y controlados</li>
+                            <li>Base para sistema gestión calidad</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h3>Recomendaciones</h3>
+                        <p><strong>Aplicación más amplia</strong> de la metodología a otras realidades organizacionales, <strong>fomento del uso</strong> de enfoques sistémico-cibernéticos en estudiantes de planeación, y <strong>divulgación</strong> de resultados en foros académicos internacionales.</p>
+                    </div>
+                </div>
+                
+                <div class="author-info" style="margin-top: 2rem;">
+                    <strong>Implicaciones:</strong> La investigación establece las bases científicas para la aplicación de la cibernética organizacional en el contexto universitario mexicano, contribuyendo al desarrollo de una administración basada en la teoría de sistemas.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 10;
+        
+        // Update slide counter
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        // Create particles for each slide
+        function createParticles(slideIndex) {
+            const particlesContainer = document.getElementById(`particles-${slideIndex}`);
+            if (!particlesContainer) return;
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles for all slides
+        for (let i = 1; i <= totalSlides; i++) {
+            createParticles(i);
+        }
+        
+        function updateSlide() {
+            const slides = document.querySelectorAll('.slide');
+            
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+            
+            // Update counter
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    previousSlide();
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    currentSlide = 0;
+                    updateSlide();
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    currentSlide = totalSlides - 1;
+                    updateSlide();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    }
+                    break;
+            }
+        });
+        
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > swipeThreshold) {
+                if (swipeDistance > 0) {
+                    previousSlide();
+                } else {
+                    nextSlide();
+                }
+            }
+        }
+        
+        // Parallax effect for slide backgrounds
+        document.addEventListener('mousemove', (e) => {
+            const activeSlide = document.querySelector('.slide.active .slide-bg');
+            if (activeSlide) {
+                const x = (e.clientX / window.innerWidth) * 100;
+                const y = (e.clientY / window.innerHeight) * 100;
+                
+                activeSlide.style.transform = `translate(${(x - 50) * 0.02}px, ${(y - 50) * 0.02}px) scale(1.1)`;
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSlide();
+            
+            // Add fade-in animation to content cards
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.content-card, .concept-item, .result-card, .problem-section').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                observer.observe(el);
+            });
+        });
+        
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        // Add fullscreen button functionality (can be activated with F key)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
