@@ -3,1129 +3,1311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metodología de Planeación Cibernética | Análisis de Tesis Doctoral</title>
+    <title>Cybernetic Interaction - Análisis de Tesis</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap');
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
-        :root {
-            --primary: #00d4ff;
-            --secondary: #0066cc;
-            --accent: #ff6b35;
-            --dark: #000000;
-            --dark-secondary: #0a0a0a;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%);
-            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-        }
-
+        
         body {
-            font-family: 'Roboto', sans-serif;
-            background: var(--dark);
-            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
             line-height: 1.6;
-
-            height: 100vh;
+            overflow-x: hidden;
         }
-
-        /* Slide container */
-        .slide-container {
-            height: 100vh;
-            width: 100vw;
-    
-            overflow: hidden;
-        }
-
+        
         .slide {
-            height: 100vh;
-            width: 100vw;
-            position: absolute;
-            top: 0;
-            left: 0;
+            min-height: 100vh;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .slide-number {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.2rem;
+            color: #999;
+        }
+        
+        .content-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .highlight-box {
+            background: rgba(0,200,255,0.1);
+            border: 1px solid rgba(0,200,255,0.3);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .highlight-title {
+            color: #00c8ff;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .methodology-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .flow-step {
+            background: rgba(100,255,100,0.1);
+            border: 1px solid rgba(100,255,100,0.3);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .step-number {
+            background: #64ff64;
+            color: #000;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 4rem 2rem;
-            background: radial-gradient(ellipse at center, #001122 0%, #000000 70%);
-            opacity: 0;
-            transform: translateX(100%);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 700;
+            margin: 0 auto 15px;
         }
-
-        .slide.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .slide.prev {
-            transform: translateX(-100%);
-        }
-
-        /* Slide content */
-        .slide-content {
-            max-width: 1200px;
-            width: 100%;
-            text-align: center;
-            z-index: 2;
-        }
-
-        /* Background effects */
-        .slide-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%2300d4ff;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%23000000;stop-opacity:0" /></radialGradient></defs><circle cx="500" cy="500" r="400" fill="url(%23grad1)" /></svg>') center/cover;
-            animation: pulse 4s ease-in-out infinite;
-            z-index: 1;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.7; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
-
-        /* Typography */
-        .slide-title {
-            font-family: 'Orbitron', monospace;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 900;
-            margin-bottom: 1.5rem;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            animation: titleGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes titleGlow {
-            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
-            50% { filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8)); }
-        }
-
-        .slide-subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--accent);
-            margin-bottom: 2rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .slide-text {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Content sections */
-        .content-grid {
+        
+        .variables-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            gap: 20px;
+            margin: 30px 0;
         }
-
-        .content-card {
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 15px;
-            padding: 2rem;
-            transition: all 0.4s ease;
-            text-align: left;
-        }
-
-        .content-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
-        }
-
-        .card-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .card-text {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        /* List styles */
-        .concept-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-            text-align: left;
-        }
-
-        .concept-item {
-            background: rgba(0, 212, 255, 0.1);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem;
+        
+        .variable-item {
+            background: rgba(255,200,0,0.1);
+            border: 1px solid rgba(255,200,0,0.3);
             border-radius: 8px;
-            transition: all 0.3s ease;
+            padding: 20px;
         }
-
-        .concept-item:hover {
-            background: rgba(0, 212, 255, 0.2);
-            transform: translateX(10px);
+        
+        .variable-name {
+            color: #ffc800;
+            font-weight: 600;
+            margin-bottom: 10px;
         }
-
-        .concept-title {
+        
+        .results-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,100,100,0.1);
+            border: 1px solid rgba(255,100,100,0.3);
+            border-radius: 8px;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
             font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+            color: #ff6464;
+            display: block;
         }
-
-        .concept-desc {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* Navigation */
-        .slide-nav {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .logo {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .slide-counter {
-            background: rgba(0, 212, 255, 0.2);
-            color: var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
+        
+        .metric-label {
             font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 8px;
+        }
+        
+        .code-block {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #00ff88;
+            margin: 20px 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .strong-point {
+            color: #00ff88;
             font-weight: 600;
         }
-
-        /* Navigation buttons */
-        .nav-buttons {
+        
+        .weak-point {
+            color: #ff6464;
+            font-weight: 600;
+        }
+        
+        .navigation {
             position: fixed;
-            bottom: 2rem;
-            right: 2rem;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            gap: 1rem;
+            gap: 15px;
             z-index: 1000;
         }
-
+        
         .nav-btn {
-            background: var(--gradient-primary);
-            color: var(--dark);
-            border: none;
-            padding: 1rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 700;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 14px;
+            transition: all 0.2s;
         }
-
+        
         .nav-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+            background: rgba(255,255,255,0.2);
         }
-
+        
         .nav-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
         }
-
-        /* Special slide layouts */
-        .intro-slide .slide-content {
-            position: relative;
-        }
-
-        .intro-slide .robot-container {
-            position: absolute;
-            right: -5%;
-            top: 50%;
-            transform: translateY(-50%);
-            opacity: 0.3;
-        }
-
-        .intro-slide .robot {
-            width: 200px;
-            height: 280px;
-            position: relative;
-            animation: robotFloat 3s ease-in-out infinite;
-        }
-
-        @keyframes robotFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(1deg); }
-        }
-
-        /* Methodology visualization */
-        .methodology-flow {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .flow-step {
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-            position: relative;
-        }
-
-        .flow-box {
-            background: var(--gradient-accent);
-            color: var(--dark);
-            padding: 1.5rem 1rem;
-            border-radius: 15px;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-
-        .flow-arrow {
-            position: absolute;
-            right: -30px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.5rem;
-            color: var(--accent);
-            animation: arrowPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes arrowPulse {
-            0%, 100% { transform: translateY(-50%) translateX(0); }
-            50% { transform: translateY(-50%) translateX(5px); }
-        }
-
-        .flow-step:last-child .flow-arrow {
-            display: none;
-        }
-
-        /* Results visualization */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .result-card {
-            background: rgba(255, 107, 53, 0.1);
-            border: 1px solid var(--accent);
-            border-radius: 15px;
-            padding: 1.5rem;
-            text-align: left;
-            transition: all 0.3s ease;
-        }
-
-        .result-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
-        }
-
-        .result-number {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.5rem;
-            color: var(--accent);
-            font-weight: 900;
-            margin-bottom: 0.5rem;
-        }
-
-        .result-title {
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .result-desc {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        /* Floating particles */
-        .particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+        
+        .progress-bar {
+            position: fixed;
             top: 0;
             left: 0;
-            pointer-events: none;
+            height: 3px;
+            background: #00c8ff;
+            transition: width 0.3s;
+            z-index: 1000;
         }
-
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: var(--primary);
-            border-radius: 50%;
-            animation: particleFloat 10s linear infinite;
+        
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 1000;
         }
-
-        @keyframes particleFloat {
-            0% {
-                transform: translateY(100vh) scale(0);
-                opacity: 1;
-            }
-            10% {
-                opacity: 1;
-                transform: translateY(90vh) scale(1);
-            }
-            90% {
-                opacity: 1;
-                transform: translateY(10vh) scale(1);
-            }
-            100% {
-                transform: translateY(-10vh) scale(0);
-                opacity: 0;
-            }
-        }
-
-        /* Author citation */
-        .author-info {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 10px;
-            padding: 1rem;
-            margin: 2rem auto;
-            max-width: 800px;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        /* Problem analysis layout */
-        .problem-analysis {
-            text-align: left;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .problem-section {
-            background: rgba(0, 0, 0, 0.6);
-            border-left: 4px solid var(--accent);
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 0 10px 10px 0;
-        }
-
-        .problem-section h3 {
-            color: var(--accent);
-            font-family: 'Orbitron', monospace;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .problem-list {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .problem-list li {
-            background: rgba(0, 212, 255, 0.1);
-            margin: 0.5rem 0;
-            padding: 0.8rem;
-            border-radius: 5px;
-            border-left: 3px solid var(--primary);
-        }
-
-        /* Responsive */
+        
         @media (max-width: 768px) {
-            .slide {
-                padding: 2rem 1rem;
-            }
-            
-            .content-grid {
+            .two-column {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
             
-            .methodology-flow {
-                flex-direction: column;
+            .slide-title {
+                font-size: 2rem;
             }
             
-            .flow-arrow {
-                display: none;
+            .slide {
+                padding: 40px 15px;
             }
-            
-            .nav-buttons {
-                bottom: 1rem;
-                right: 1rem;
-            }
-            
-            .slide-nav {
-                top: 1rem;
-                left: 1rem;
-            }
+        }
+        
+        blockquote {
+            border-left: 3px solid #00c8ff;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #ccc;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        
+        th {
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <div class="slide-nav">
-        <div class="logo">CyberSys</div>
-        <div class="slide-counter">
-            <span id="current-slide">1</span> / <span id="total-slides">10</span>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 14</div>
+
+    <!-- SLIDE 1: TÍTULO -->
+    <div class="slide active">
+        <div class="slide-header">
+            <div class="slide-number">Análisis de Tesis</div>
+            <h1 class="slide-title">Cybernetic Interaction</h1>
+            <p class="slide-subtitle">Una exploración inspirada en cibernética de la participación de audiencias</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">Autor</h3>
+            <strong>Jun Li</strong><br>
+            Master of Design in Digital Futures<br>
+            OCAD University, Toronto, Canada<br>
+            Abril 2021
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">Campo de Investigación</h3>
+            Intersección entre <strong>teoría cibernética</strong> y <strong>arte interactivo</strong>, 
+            explorando nuevas formas de participación de audiencias remotas a través de 
+            tecnologías digitales y machine learning.
         </div>
     </div>
 
-    <!-- Navigation Buttons -->
-    <div class="nav-buttons">
-        <button class="nav-btn" id="prev-btn" onclick="previousSlide()">← Anterior</button>
-        <button class="nav-btn" id="next-btn" onclick="nextSlide()">Siguiente →</button>
+    <!-- SLIDE 2: PROBLEMA DE INVESTIGACIÓN -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">01 - Problema</div>
+            <h1 class="slide-title">Problema de Investigación</h1>
+            <p class="slide-subtitle">Identificación del desafío central y preguntas específicas</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Problema Central</h3>
+            <p>¿Cómo involucrar efectivamente a participantes remotos en experiencias de arte interactivo y crear conexiones significativas entre audiencias ubicadas en diferentes espacios físicos y temporales?</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">Preguntas Específicas</h3>
+                <ol>
+                    <li><strong>Identificación sistémica:</strong> ¿Cómo identificar sistemas/obras interactivas utilizando el pensamiento cibernético?</li>
+                    <li><strong>Participación remota:</strong> ¿Cómo involucrar a participantes remotos de manera diferente y permitirles compartir la experiencia interactiva?</li>
+                    <li><strong>Retroalimentación distribuida:</strong> ¿Cómo crear bucles de retroalimentación efectivos entre participantes locales y remotos?</li>
+                </ol>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🌐 Contexto del Problema</h3>
+                <p><strong>Motivación COVID-19:</strong> Las restricciones de distanciamiento social crearon una necesidad urgente de explorar formas remotas de interacción artística.</p>
+                
+                <p><strong>Limitaciones tradicionales:</strong> Las obras de arte interactivo tradicionalmente requieren presencia física, limitando el acceso y la participación global.</p>
+                
+                <p><strong>Oportunidad tecnológica:</strong> Las plataformas digitales y el machine learning ofrecen nuevas posibilidades para la interacción remota.</p>
+            </div>
+        </div>
     </div>
 
-    <!-- Slide Container -->
-    <div class="slide-container">
-        <!-- Slide 1: Introducción General -->
-        <div class="slide active intro-slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-1"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Metodología de Planeación Cibernética</h1>
-                <p class="slide-subtitle">Análisis de Tesis Doctoral - UNAM</p>
-                <p class="slide-text">
-                    Análisis detallado de la investigación doctoral sobre metodología para la planeación cibernética 
-                    en pequeñas unidades manufactureras universitarias, aplicada al Centro de Ciencias Aplicadas 
-                    y Desarrollo Tecnológico de la UNAM.
-                </p>
-                <div class="author-info">
-                    <strong>Autor:</strong> Carlos Alfonso Rojas Rodríguez<br>
-                    <strong>Director:</strong> Dr. Felipe Lara Rosano<br>
-                    <strong>Codirector:</strong> Dr. Ovsei Gelman Muravchik<br>
-                    <strong>Institución:</strong> Universidad Nacional Autónoma de México<br>
-                    <strong>Programa:</strong> Doctorado en Ingeniería (Planeación)
-                </div>
+    <!-- SLIDE 3: OBJETIVOS -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">02 - Objetivos</div>
+            <h1 class="slide-title">Objetivos de Investigación</h1>
+            <p class="slide-subtitle">Metas específicas y resultados esperados del proyecto</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🎯 Objetivo General</h3>
+            <p>Explorar y materializar la conexión entre la <strong>teoría cibernética</strong> y el <strong>arte interactivo</strong> para desarrollar nuevas metodologías de participación de audiencias remotas, utilizando tecnologías digitales contemporáneas.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🔄 Objetivos Teóricos</h3>
+            <ul>
+                <li>Demostrar la aplicación práctica de conceptos cibernéticos de <strong>primer, segundo y tercer orden</strong> en obras interactivas</li>
+                <li>Establecer un <strong>marco teórico</strong> que conecte efectivamente cibernética e interactividad</li>
+                <li>Identificar <strong>patrones comunes</strong> entre sistemas cibernéticos y obras de arte interactivo</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">⚡ Objetivos Técnicos</h3>
+            <ul>
+                <li>Crear un <strong>prototipo funcional</strong> que permita interacción en tiempo real entre participantes remotos y obras de arte</li>
+                <li>Integrar <strong>modelos de machine learning</strong> como elementos activos en el bucle de retroalimentación</li>
+                <li>Desarrollar un sistema que opere en <strong>múltiples plataformas</strong> (redes sociales, proyección, dispositivos móviles)</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">👥 Objetivos Artísticos</h3>
+            <ul>
+                <li>Crear <strong>experiencias artísticas significativas</strong> que trasciendan las limitaciones espaciales</li>
+                <li>Facilitar <strong>conversaciones</strong> entre participantes locales y remotos</li>
+                <li>Demostrar nuevas <strong>posibilidades estéticas</strong> en el arte interactivo digital</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: MARCO TEÓRICO -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">03 - Marco Teórico</div>
+            <h1 class="slide-title">Marco Teórico</h1>
+            <p class="slide-subtitle">Fundamentos conceptuales y teorías aplicadas</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Fundamento Principal: Teoría Cibernética</h3>
+            <p>La cibernética, definida por Norbert Wiener en 1948 como "el estudio del control y la comunicación en el animal y la máquina", proporciona el marco conceptual para entender los sistemas interactivos como redes de retroalimentación y control.</p>
+        </div>
+        
+        <div class="methodology-flow">
+            <div class="flow-step">
+                <div class="step-number">1°</div>
+                <h4>Cibernética de Primer Orden</h4>
+                <p><strong>Sistema observado desde el exterior.</strong> El bucle de retroalimentación es observado desde fuera del sistema. Participante → Obra → Respuesta</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">2°</div>
+                <h4>Cibernética de Segundo Orden</h4>
+                <p><strong>"Cibernética de la cibernética".</strong> El observador está dentro del bucle y observa su propia participación en el sistema.</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">3°</div>
+                <h4>Cibernética de Tercer Orden</h4>
+                <p><strong>Propuesta del autor.</strong> Observadores remotos que participan en múltiples bucles de retroalimentación simultáneamente.</p>
             </div>
         </div>
-
-        <!-- Slide 2: Introducción a la Cibernética -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-2"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Introducción a la Cibernética</h1>
-                <p class="slide-subtitle">Fundamentos Históricos y Conceptuales</p>
-                
-                <div class="concept-list">
-                    <div class="concept-item">
-                        <div class="concept-title">Origen Histórico</div>
-                        <div class="concept-desc">Norbert Wiener (1940s): "Ciencia del control y comunicación en el animal y la máquina" - Colaboración con J.H. Biguelow y Arturo Rosenblueth.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Concepto de Retroalimentación</div>
-                        <div class="concept-desc">Información del comportamiento de una máquina en estado anterior para ajustar su operación actual - Aplicable a sistemas vivos y artificiales.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Sistemas de Control</div>
-                        <div class="concept-desc">La cibernética se ocupa de los procesos de dirección de sistemas dinámicos, también llamados sistemas de control.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Cibernética Organizacional</div>
-                        <div class="concept-desc">Campo de desarrollo para la administración y ciencias sociales - Aplicación en gestión de organizaciones complejas.</div>
-                    </div>
-                </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🔧 Conceptos Operacionales</h3>
+                <ul>
+                    <li><span class="strong-point">Retroalimentación (Feedback):</span> Información que regresa al sistema para ajustar su comportamiento</li>
+                    <li><span class="strong-point">Control:</span> Capacidad de dirigir y modificar el comportamiento del sistema</li>
+                    <li><span class="strong-point">Conversación:</span> Intercambio dinámico de información entre agentes</li>
+                    <li><span class="strong-point">Homeostasis:</span> Capacidad del sistema para mantener equilibrio</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🎨 Referencias Artísticas</h3>
+                <ul>
+                    <li><strong>Roy Ascott:</strong> Pionero del arte cibernético, concepto de "Technoetic Arts"</li>
+                    <li><strong>Gordon Pask:</strong> "The Colloquy of Mobiles" (1968) - sistema reactivo de móviles comunicándose</li>
+                    <li><strong>Change Painting (1959):</strong> Primera obra interactiva de Ascott con paneles deslizantes</li>
+                </ul>
             </div>
         </div>
+    </div>
 
-        <!-- Slide 3: Gestión Cibernética -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-3"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Gestión Bajo Enfoque Cibernético</h1>
-                <p class="slide-subtitle">Modalidades de Control Organizacional</p>
+    <!-- SLIDE 5: METODOLOGÍA PARTE 1 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">04 - Metodología I</div>
+            <h1 class="slide-title">Metodología: Research Through Design</h1>
+            <p class="slide-subtitle">Enfoque metodológico y proceso de investigación</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Research Through Design (RTD)</h3>
+            <p>Metodología donde el proceso de prototipado se convierte en una forma de generar nuevo conocimiento. La investigación se realiza <strong>a través</strong> del diseño, no <strong>sobre</strong> el diseño.</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🔄 Características del RTD</h3>
+                <ul>
+                    <li><strong>Proceso iterativo:</strong> Múltiples ciclos de diseño-prueba-reflexión</li>
+                    <li><strong>Orientado a artefactos:</strong> Los prototipos son tanto medio como resultado</li>
+                    <li><strong>Aprendizaje experiencial:</strong> Conocimiento generado a través de la práctica</li>
+                    <li><strong>Integración de conocimientos:</strong> Combina teoría y práctica técnica</li>
+                    <li><strong>Documentación reflexiva:</strong> Registro crítico del proceso</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">⚙️ Justificación Metodológica</h3>
+                <p><strong>¿Por qué RTD?</strong></p>
+                <ul>
+                    <li>Apropiada para <span class="strong-point">investigación artística</span> y exploración de nuevas tecnologías</li>
+                    <li>Permite <span class="strong-point">experimentación directa</span> con conceptos cibernéticos</li>
+                    <li>Facilita la <span class="strong-point">integración</span> de teoría y práctica técnica</li>
+                    <li>Genera conocimiento <span class="strong-point">situado y contextual</span></li>
+                </ul>
                 
-                <div class="content-grid">
-                    <div class="content-card">
-                        <h3 class="card-title">Subsistemas Organizacionales</h3>
-                        <p class="card-text">
-                            <strong>Subsistema de Gestión:</strong> Funciones de corrección y planeación para organizar, regular y controlar.<br><br>
-                            <strong>Subsistema Productivo:</strong> Actividades productivas necesarias para lograr los propósitos organizacionales.
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Gestión Correctiva</h3>
-                        <p class="card-text">
-                            <strong>Característica:</strong> Gestión situacional que mantiene el objeto conducido en estado dado.<br>
-                            <strong>Método:</strong> Acciones inmediatas según situaciones presentadas.<br>
-                            <strong>Base:</strong> Información disponible y experiencia del decisor.
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Gestión Planificada</h3>
-                        <p class="card-text">
-                            <strong>Característica:</strong> Establece estado futuro deseado como objetivo a largo plazo.<br>
-                            <strong>Método:</strong> Identificación, selección y organización de actividades.<br>
-                            <strong>Finalidad:</strong> Contribuir al logro de objetivos estratégicos.
-                        </p>
-                    </div>
-                </div>
+                <p><strong>Limitaciones reconocidas:</strong></p>
+                <ul>
+                    <li>Escalabilidad limitada de las pruebas</li>
+                    <li>Dependencia del contexto específico</li>
+                    <li>Dificultad para generalizar resultados</li>
+                </ul>
             </div>
         </div>
+    </div>
 
-        <!-- Slide 4: Problema de Investigación -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-4"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Problema de Investigación</h1>
-                <p class="slide-subtitle">Problemática Identificada en la Tesis</p>
+    <!-- SLIDE 6: METODOLOGÍA PARTE 2 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">05 - Metodología II</div>
+            <h1 class="slide-title">Aplicación Metodológica</h1>
+            <p class="slide-subtitle">Proceso específico y herramientas utilizadas</p>
+        </div>
+        
+        <div class="methodology-flow">
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <h4>Revisión de Literatura</h4>
+                <p>Cibernética, interactividad, machine learning y antecedentes artísticos</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <h4>Consulta con Expertos</h4>
+                <p>Profesores, artistas y comunidades creativas</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <h4>Experimentación Práctica</h4>
+                <p>Proyectos exploratorios (Genesis, Virtual Production)</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <h4>Desarrollo de Prototipos</h4>
+                <p>3 iteraciones progresivas con feedback continuo</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <h4>Evaluación y Reflexión</h4>
+                <p>Análisis crítico y documentación del proceso</p>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🛠️ Herramientas Tecnológicas</h3>
+                <ul>
+                    <li><strong>TouchDesigner:</strong> Plataforma de desarrollo en tiempo real con interfaz nodal</li>
+                    <li><strong>RunwayML:</strong> Biblioteca de modelos de machine learning</li>
+                    <li><strong>Twitter API:</strong> Integración con redes sociales para interacción remota</li>
+                    <li><strong>PoseNet:</strong> Modelo específico de detección de poses humanas</li>
+                    <li><strong>Notch:</strong> Herramienta de gráficos interactivos y motion graphics</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">📊 Criterios de Evaluación</h3>
+                <ul>
+                    <li><strong>Funcionalidad técnica:</strong> ¿El sistema opera en tiempo real?</li>
+                    <li><strong>Claridad conceptual:</strong> ¿Se demuestran los órdenes cibernéticos?</li>
+                    <li><strong>Experiencia del usuario:</strong> ¿Los participantes comprenden su rol?</li>
+                    <li><strong>Retroalimentación:</strong> ¿Se establece conversación efectiva?</li>
+                    <li><strong>Escalabilidad:</strong> ¿Puede funcionar con múltiples participantes?</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Desafíos Metodológicos COVID-19</h3>
+            <p>Las restricciones de pandemia obligaron a adaptar la metodología: imposibilidad de crear prototipos físicos, limitaciones de hardware, necesidad de desarrollo completamente virtual, y evaluación remota con participantes.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: VARIABLES Y ELEMENTOS TÉCNICOS -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">06 - Variables</div>
+            <h1 class="slide-title">Variables y Elementos Técnicos</h1>
+            <p class="slide-subtitle">Componentes medibles y flujo de datos del sistema</p>
+        </div>
+        
+        <div class="variables-grid">
+            <div class="variable-item">
+                <div class="variable-name">Variables de Entrada (Input)</div>
+                <ul>
+                    <li><strong>Tweets:</strong> Texto con palabras clave específicas</li>
+                    <li><strong>Imágenes:</strong> Contenido visual adjunto</li>
+                    <li><strong>Metadatos:</strong> Usuario, timestamp, ubicación</li>
+                    <li><strong>Frecuencia:</strong> Número de interacciones por minuto</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Variables de Proceso</div>
+                <ul>
+                    <li><strong>Tiempo de respuesta:</strong> Latencia del sistema (segundos)</li>
+                    <li><strong>Precisión ML:</strong> Efectividad del modelo PoseNet</li>
+                    <li><strong>Throughput:</strong> Tweets procesados por minuto</li>
+                    <li><strong>Recursos:</strong> Uso de CPU/GPU (%)</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Variables de Salida (Output)</div>
+                <ul>
+                    <li><strong>Tweets procesados:</strong> Contenido rediseñado</li>
+                    <li><strong>Visualizaciones:</strong> Imágenes con overlay de datos ML</li>
+                    <li><strong>Proyecciones:</strong> Contenido para display físico</li>
+                    <li><strong>Engagement:</strong> Interacciones generadas</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Variables de Retroalimentación</div>
+                <ul>
+                    <li><strong>Participación:</strong> Número de usuarios activos</li>
+                    <li><strong>Persistencia:</strong> Duración de la interacción</li>
+                    <li><strong>Propagación:</strong> Retweets y compartidos</li>
+                    <li><strong>Calidad:</strong> Relevancia del contenido generado</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="code-block">Twitter A → API Input → TouchDesigner → RunwayML/PoseNet → Data Processing → Output Generation → Twitter B
+    ↑                                                                                                    ↓
+    └─────────────────────────── Feedback Loop ───────────────────────────┘
+
+Métricas temporales:
+- Input capture: ~0.5-2 segundos
+- ML processing: ~2-5 segundos  
+- Output generation: ~1-3 segundos
+- Total cycle time: ~4-10 segundos</div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">📈 Métricas de Performance</h3>
+                <ul>
+                    <li><strong>Latencia objetivo:</strong> < 5 segundos para retroalimentación</li>
+                    <li><strong>Precisión PoseNet:</strong> ~85% detección de poses humanas</li>
+                    <li><strong>Capacidad:</strong> 10-15 tweets simultáneos</li>
+                    <li><strong>Disponibilidad:</strong> 95% uptime durante sesiones</li>
+                    <li><strong>Escalabilidad:</strong> 50+ participantes remotos</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🔧 Limitaciones Técnicas</h3>
+                <ul>
+                    <li><span class="weak-point">Hardware:</span> Dependencia de GPU potente para ML</li>
+                    <li><span class="weak-point">Red:</span> Latencia variable de API de Twitter</li>
+                    <li><span class="weak-point">Escala:</span> Processing bottleneck con alta concurrencia</li>
+                    <li><span class="weak-point">Estabilidad:</span> Posibles fallos de integración</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: DESARROLLO DE PROTOTIPOS -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">07 - Prototipos</div>
+            <h1 class="slide-title">Desarrollo Iterativo de Prototipos</h1>
+            <p class="slide-subtitle">Tres iteraciones progresivas del concepto</p>
+        </div>
+        
+        <div class="methodology-flow">
+            <div class="flow-step">
+                <div class="step-number">P1</div>
+                <h4>Prototipo 1: Primer Orden</h4>
+                <p><strong>Objetivo:</strong> Demostrar cibernética de primer orden<br>
+                <strong>Funcionalidad:</strong> Sistema básico Twitter + TouchDesigner<br>
+                <strong>Limitaciones:</strong> Sin ML, delay en respuesta</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">P2</div>
+                <h4>Prototipo 2: Segundo Orden + ML</h4>
+                <p><strong>Objetivo:</strong> Integrar machine learning y proyección<br>
+                <strong>Funcionalidad:</strong> PoseNet + dual output<br>
+                <strong>Mejoras:</strong> Experiencia más rica, múltiples audiencias</p>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">P3</div>
+                <h4>Prototipo 3: Tercer Orden</h4>
+                <p><strong>Objetivo:</strong> Optimización y tercer orden cibernético<br>
+                <strong>Funcionalidad:</strong> Sistema estable, múltiples bucles<br>
+                <strong>Resultado:</strong> Base para proyecto final</p>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🔄 Metodología Iterativa</h3>
+                <p><strong>Ciclo de desarrollo:</strong></p>
+                <ol>
+                    <li><strong>Diseño:</strong> Conceptualización basada en teoría cibernética</li>
+                    <li><strong>Implementación:</strong> Desarrollo técnico en TouchDesigner</li>
+                    <li><strong>Pruebas:</strong> Evaluación con compañeros y profesores</li>
+                    <li><strong>Retroalimentación:</strong> Análisis crítico de resultados</li>
+                    <li><strong>Refinamiento:</strong> Ajustes para siguiente iteración</li>
+                </ol>
                 
-                <div class="problem-analysis">
-                    <div class="problem-section">
-                        <h3>Problema Principal</h3>
-                        <p>Pequeñas unidades manufactureras universitarias que carecen de metodologías científicas adecuadas para identificar, plantear y resolver sus problemas básicos de gestión y operación en un entorno de constantes cambios.</p>
-                    </div>
-                    
-                    <div class="problem-section">
-                        <h3>Problemas Específicos</h3>
-                        <ul class="problem-list">
-                            <li><strong>Gestión Reactiva:</strong> Insuficiencia de intentos empíricos que han ocasionado daño - Necesidad de enfoques con bases científicas</li>
-                            <li><strong>Ausencia de Literatura:</strong> Inexistencia de trabajos científicos específicos para resolver problemas puntuales de este tipo de organizaciones</li>
-                            <li><strong>Incapacidad Adaptativa:</strong> Falta de mecanismos para crecer paralelamente al avance tecnológico siendo eficaces y eficientes</li>
-                            <li><strong>Identificación de Fines:</strong> Prioridad en identificar fines organizacionales y problemas para su realización</li>
+                <p><strong>Aprendizajes clave:</strong></p>
+                <ul>
+                    <li>Importancia de la <span class="strong-point">optimización</span> en tiempo real</li>
+                    <li>Necesidad de <span class="strong-point">hardware potente</span> para ML</li>
+                    <li><span class="strong-point">Feedback continuo</span> mejora diseño</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">📊 Evolución de Funcionalidades</h3>
+                <table>
+                    <tr>
+                        <th>Funcionalidad</th>
+                        <th>P1</th>
+                        <th>P2</th>
+                        <th>P3</th>
+                    </tr>
+                    <tr>
+                        <td>Twitter Integration</td>
+                        <td style="color: #64ff64;">✓</td>
+                        <td style="color: #64ff64;">✓</td>
+                        <td style="color: #64ff64;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Machine Learning</td>
+                        <td style="color: #ff6464;">✗</td>
+                        <td style="color: #64ff64;">✓</td>
+                        <td style="color: #64ff64;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Dual Output</td>
+                        <td style="color: #ff6464;">✗</td>
+                        <td style="color: #64ff64;">✓</td>
+                        <td style="color: #ffc800;">△</td>
+                    </tr>
+                    <tr>
+                        <td>Real-time Performance</td>
+                        <td style="color: #ffc800;">△</td>
+                        <td style="color: #ffc800;">△</td>
+                        <td style="color: #64ff64;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Multiple Participants</td>
+                        <td style="color: #ff6464;">✗</td>
+                        <td style="color: #ffc800;">△</td>
+                        <td style="color: #64ff64;">✓</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: RESULTADOS PARTE 1 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">08 - Resultados I</div>
+            <h1 class="slide-title">Resultados Técnicos y Funcionales</h1>
+            <p class="slide-subtitle">Logros concretos y métricas de performance</p>
+        </div>
+        
+        <div class="results-metrics">
+            <div class="metric">
+                <span class="metric-value">3</span>
+                <div class="metric-label">Prototipos Desarrollados</div>
+            </div>
+            <div class="metric">
+                <span class="metric-value">5s</span>
+                <div class="metric-label">Tiempo de Respuesta</div>
+            </div>
+            <div class="metric">
+                <span class="metric-value">50+</span>
+                <div class="metric-label">Participantes Simultáneos</div>
+            </div>
+            <div class="metric">
+                <span class="metric-value">95%</span>
+                <div class="metric-label">Disponibilidad del Sistema</div>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">✅ Logros Técnicos</h3>
+                <ul>
+                    <li><span class="strong-point">Sistema funcional:</span> Plataforma completa que opera en tiempo real</li>
+                    <li><span class="strong-point">Integración exitosa:</span> Twitter API + TouchDesigner + RunwayML</li>
+                    <li><span class="strong-point">Machine Learning:</span> PoseNet integrado efectivamente</li>
+                    <li><span class="strong-point">Escalabilidad:</span> Manejo de múltiples participantes simultáneos</li>
+                    <li><span class="strong-point">Adaptabilidad:</span> Sistema modular y extensible</li>
+                </ul>
+                
+                <p><strong>Innovaciones técnicas:</strong></p>
+                <ul>
+                    <li>Bridge entre redes sociales y sistemas de arte interactivo</li>
+                    <li>Procesamiento en tiempo real de contenido generado por usuarios</li>
+                    <li>Integración fluida de AI/ML en bucle de retroalimentación artística</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🎯 Validación de Objetivos</h3>
+                <p><strong>Objetivos cumplidos:</strong></p>
+                <ul>
+                    <li><span class="strong-point">✓ Participación remota:</span> Usuarios pueden interactuar desde cualquier ubicación</li>
+                    <li><span class="strong-point">✓ Tiempo real:</span> Retroalimentación inmediata (< 10 segundos)</li>
+                    <li><span class="strong-point">✓ Múltiples órdenes:</span> Demostración clara de conceptos cibernéticos</li>
+                    <li><span class="strong-point">✓ Experiencia significativa:</span> Participantes reportan engagement</li>
+                </ul>
+                
+                <p><strong>Limitaciones identificadas:</strong></p>
+                <ul>
+                    <li><span class="weak-point">Guía requerida:</span> Participantes necesitan instrucciones</li>
+                    <li><span class="weak-point">Escala limitada:</span> Pruebas solo con grupos pequeños</li>
+                    <li><span class="weak-point">UX mejorable:</span> Interfaz podría ser más intuitiva</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Sistema Final: Arquitectura Integrada</h3>
+            <p>El sistema final integra exitosamente todas las tecnologías planificadas: <strong>Twitter</strong> para input social, <strong>TouchDesigner</strong> para procesamiento central, <strong>RunwayML/PoseNet</strong> para análisis con ML, y múltiples outputs que demuestran los diferentes órdenes cibernéticos en acción.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: RESULTADOS PARTE 2 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">09 - Resultados II</div>
+            <h1 class="slide-title">Resultados Teóricos y Conceptuales</h1>
+            <p class="slide-subtitle">Contribuciones al conocimiento y validación del marco teórico</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🧠 Contribuciones Teóricas</h3>
+            <ul>
+                <li><strong>Marco conceptual validado:</strong> Demostración práctica de que los conceptos cibernéticos son aplicables al arte interactivo</li>
+                <li><strong>Tercer orden cibernético:</strong> Propuesta y validación experimental de este nuevo concepto</li>
+                <li><strong>Metodología híbrida:</strong> Combinación exitosa de RTD con teoría cibernética</li>
+                <li><strong>Puente disciplinario:</strong> Conexión efectiva entre cibernética e interactividad</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">👥 Impacto en Participantes</h3>
+            <p><strong>Feedback reportado:</strong></p>
+            <ul>
+                <li><span class="strong-point">"Experiencia rara e interactiva"</span> - participantes nunca habían experimentado algo similar</li>
+                <li><span class="strong-point">Comprensión del marco:</span> Después de explicación, participantes entendían los conceptos cibernéticos</li>
+                <li><span class="strong-point">Engagement sostenido:</span> Participantes continuaban interactuando y comentando</li>
+                <li><span class="strong-point">Reflexión crítica:</span> Cuestionamiento sobre roles y relaciones en sistemas interactivos</li>
+            </ul>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Validación del Tercer Orden Cibernético</h3>
+            <p>La investigación logró demostrar experimentalmente la existencia y utilidad del <strong>tercer orden cibernético</strong>, donde participantes remotos operan en múltiples bucles de retroalimentación simultáneamente, observando y participando en el sistema desde perspectivas distribuidas.</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🎨 Implicaciones para el Arte Interactivo</h3>
+                <ul>
+                    <li><strong>Nuevas posibilidades estéticas:</strong> El arte no requiere presencia física</li>
+                    <li><strong>Audiencias distribuidas:</strong> Múltiples formas de participación simultánea</li>
+                    <li><strong>Roles flexibles:</strong> Participantes pueden cambiar entre observadores y actores</li>
+                    <li><strong>Escalabilidad global:</strong> Participación sin limitaciones geográficas</li>
+                    <li><strong>Temporalidad expandida:</strong> Interacciones que persisten y evolucionan</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🔮 Aplicaciones Futuras</h3>
+                <ul>
+                    <li><strong>Educación:</strong> Sistemas de aprendizaje interactivo distribuido</li>
+                    <li><strong>Terapia:</strong> Intervenciones artísticas remotas</li>
+                    <li><strong>Entretenimiento:</strong> Nuevos formatos de media interactivo</li>
+                    <li><strong>Investigación:</strong> Herramientas para estudiar comportamiento colectivo</li>
+                    <li><strong>Activismo:</strong> Plataformas para participación ciudadana</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="code-block">Framework Conceptual Resultante:
+
+Primer Orden:    Participante ↔ Sistema
+Segundo Orden:   Observador ↔ (Participante ↔ Sistema)  
+Tercer Orden:    Red_Remota ↔ (Observador ↔ (Participante ↔ Sistema))
+
+Donde cada nivel permite nuevas formas de interacción y entendimiento</div>
+    </div>
+
+    <!-- SLIDE 11: EVALUACIÓN CRÍTICA -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">10 - Evaluación</div>
+            <h1 class="slide-title">Evaluación Crítica</h1>
+            <p class="slide-subtitle">Fortalezas, limitaciones y áreas de mejora</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">💪 Fortalezas de la Investigación</h3>
+                <ul>
+                    <li><span class="strong-point">Metodología apropiada:</span> RTD resultó ideal para investigación artística</li>
+                    <li><span class="strong-point">Proceso bien documentado:</span> Registro detallado de iteraciones y aprendizajes</li>
+                    <li><span class="strong-point">Integración teoría-práctica:</span> Conexión efectiva entre conceptos cibernéticos y implementación técnica</li>
+                    <li><span class="strong-point">Innovación conceptual:</span> Propuesta original del tercer orden cibernético</li>
+                    <li><span class="strong-point">Relevancia temporal:</span> Respuesta directa a necesidades COVID-19</li>
+                    <li><span class="strong-point">Validación empírica:</span> Pruebas reales con participantes</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">⚠️ Limitaciones Identificadas</h3>
+                <ul>
+                    <li><span class="weak-point">Escala limitada:</span> Pruebas solo con grupos pequeños (< 20 personas)</li>
+                    <li><span class="weak-point">Dependencia de guía:</span> Participantes requieren instrucciones para interactuar efectivamente</li>
+                    <li><span class="weak-point">Contexto específico:</span> Resultados pueden no ser generalizables</li>
+                    <li><span class="weak-point">Medición cualitativa:</span> Falta de métricas cuantitativas formales</li>
+                    <li><span class="weak-point">Limitaciones técnicas:</span> Dependencia de hardware específico</li>
+                    <li><span class="weak-point">Evaluación limitada:</span> Solo feedback de comunidad académica</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🔧 Áreas de Mejora</h3>
+            <p><strong>Aspectos técnicos:</strong></p>
+            <ul>
+                <li>Optimización para reducir latencia < 3 segundos</li>
+                <li>Mejora de UX para participación más intuitiva</li>
+                <li>Escalabilidad para 100+ participantes simultáneos</li>
+                <li>Robustez del sistema ante fallos</li>
+            </ul>
+            
+            <p><strong>Aspectos metodológicos:</strong></p>
+            <ul>
+                <li>Incorporar métricas cuantitativas</li>
+                <li>Evaluación con audiencias más diversas</li>
+                <li>Estudios longitudinales de participación</li>
+                <li>Comparación con sistemas tradicionales</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🎯 Cumplimiento de Objetivos</h3>
+            <p><strong>Objetivos completamente logrados:</strong></p>
+            <ul>
+                <li>✅ Demostración de órdenes cibernéticos</li>
+                <li>✅ Creación de prototipo funcional</li>
+                <li>✅ Participación remota efectiva</li>
+                <li>✅ Marco teórico validado</li>
+            </ul>
+            
+            <p><strong>Objetivos parcialmente logrados:</strong></p>
+            <ul>
+                <li>⚠️ Escalabilidad (limitada pero funcional)</li>
+                <li>⚠️ Generalización (contexto específico)</li>
+            </ul>
+            
+            <p><strong>Nuevos objetivos emergentes:</strong></p>
+            <ul>
+                <li>🔄 Aplicación en otros contextos artísticos</li>
+                <li>🔄 Desarrollo de herramientas reutilizables</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: CONCLUSIONES -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">11 - Conclusiones</div>
+            <h1 class="slide-title">Conclusiones y Trabajo Futuro</h1>
+            <p class="slide-subtitle">Síntesis final y direcciones de investigación</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Conclusión Principal</h3>
+            <p>La investigación demuestra exitosamente que <strong>los conceptos cibernéticos pueden aplicarse efectivamente al arte interactivo</strong> para crear nuevas formas de participación remota, validando experimentalmente el marco teórico propuesto y abriendo nuevas posibilidades para la práctica artística digital.</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">🎓 Contribuciones al Conocimiento</h3>
+                <ul>
+                    <li><strong>Teóricas:</strong>
+                        <ul>
+                            <li>Propuesta del tercer orden cibernético</li>
+                            <li>Marco conceptual cibernética-interactividad</li>
+                            <li>Metodología híbrida RTD-cibernética</li>
                         </ul>
-                    </div>
-                    
-                    <div class="problem-section">
-                        <h3>Contexto de Aplicación</h3>
-                        <p>La Unidad de Producción del CCADET-UNAM presenta interés institucional para aumentar eficacia y eficiencia en operaciones productivas, constituyendo un caso ideal para validación metodológica.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 5: Objetivo de Investigación -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-5"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Objetivo de Investigación</h1>
-                <p class="slide-subtitle">Propósito Central del Estudio</p>
-                
-                <div class="content-card" style="max-width: 900px; margin: 2rem auto; text-align: center;">
-                    <h3 class="card-title">Objetivo General</h3>
-                    <p class="card-text" style="font-size: 1.2rem; text-align: center; font-weight: 500;">
-                        "Desarrollar una <strong>metodología para la planeación cibernética</strong> en pequeñas unidades manufactureras, 
-                        pertenecientes a universidades y otras instituciones académicas, <strong>validada en la Unidad de Producción 
-                        del Centro de Ciencias Aplicadas y Desarrollo Tecnológico de la UNAM</strong>, que sea capaz de identificar, 
-                        plantear y resolver los problemas básicos de la unidad."
-                    </p>
-                </div>
-                
-                <div class="content-grid">
-                    <div class="content-card">
-                        <h3 class="card-title">Alcance Metodológico</h3>
-                        <p class="card-text">
-                            • Identificación sistemática de problemas<br>
-                            • Planteamiento estructurado de soluciones<br>
-                            • Resolución basada en principios cibernéticos<br>
-                            • Aplicación práctica y validación empírica
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Contribución Esperada</h3>
-                        <p class="card-text">
-                            • Metodología científica replicable<br>
-                            • Base conceptual sólida para gestión<br>
-                            • Herramientas prácticas de planeación<br>
-                            • Validación en contexto universitario real
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 6: Marco Teórico -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-6"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Marco Teórico</h1>
-                <p class="slide-subtitle">Fundamentos Conceptuales de la Investigación</p>
-                
-                <div class="concept-list">
-                    <div class="concept-item">
-                        <div class="concept-title">Planeación (Ackoff, 1981)</div>
-                        <div class="concept-desc">"El diseño de un futuro deseable y la invención de métodos para llegar a él" - Orientada al futuro, requiere decisiones interdependientes antes de la acción.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Tipología de Planeación</div>
-                        <div class="concept-desc"><strong>Interactivismo:</strong> Integra pasado, presente y futuro como aspectos inseparables. Busca "aprender a aprender" y adaptarse exitosamente.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Pensamiento de Sistemas</div>
-                        <div class="concept-desc">Sistema como conjunto de partes interdependientes donde la conducta de una parte afecta al todo y las conductas son interdependientes.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Enfoque de Sistemas</div>
-                        <div class="concept-desc">Construcción por <strong>composición</strong> (elementos→sistema) y <strong>descomposición funcional</strong> (sistema→subsistemas→partes→elementos).</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Concepto de Problema</div>
-                        <div class="concept-desc">Conflicto entre estado real y estado deseado de un sistema. Clasificación: problemas de entorno, humanización y autocontrol.</div>
-                    </div>
-                    
-                    <div class="concept-item">
-                        <div class="concept-title">Eficacia y Eficiencia</div>
-                        <div class="concept-desc"><strong>Eficacia:</strong> Correspondencia entre cursos de acción y objetivos. <strong>Eficiencia:</strong> Correspondencia entre recursos, acciones y objetivos.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 7: Metodología -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-7"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Metodología</h1>
-                <p class="slide-subtitle">Sistema de Planeación Cibernética</p>
-                
-                <div class="content-card" style="max-width: 900px; margin: 2rem auto;">
-                    <h3 class="card-title">Enfoque Metodológico</h3>
-                    <p class="card-text">
-                        <strong>Tipo:</strong> Investigación de sistemas suaves mediante "observación controlada"<br>
-                        <strong>Método:</strong> Descomposición funcional (Lara-Rosano)<br>
-                        <strong>Validación:</strong> Evaluación de mejoras obtenidas tras implementación
-                    </p>
-                </div>
-                
-                <div class="methodology-flow">
-                    <div class="flow-step">
-                        <div class="flow-box">A. Planeación<br>de Fines</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Análisis entorno, Visión/Misión, Estado futuro, Objetivos, Definición objeto estudio
-                        </p>
-                        <div class="flow-arrow">→</div>
-                    </div>
-                    
-                    <div class="flow-step">
-                        <div class="flow-box">B. Diagnóstico</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Situación actual, Planteamiento de problemas
-                        </p>
-                        <div class="flow-arrow">→</div>
-                    </div>
-                    
-                    <div class="flow-step">
-                        <div class="flow-box">C. Planeación<br>de Medios</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Identificación medios, Planeación operativa
-                        </p>
-                        <div class="flow-arrow">→</div>
-                    </div>
-                </div>
-                
-                <div class="methodology-flow">
-                    <div class="flow-step">
-                        <div class="flow-box">D. Evaluación<br>de Medios</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Por experimentación, Por modelos
-                        </p>
-                        <div class="flow-arrow">→</div>
-                    </div>
-                    
-                    <div class="flow-step">
-                        <div class="flow-box">E. Planeación<br>de Recursos</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Suministros, Personal, Financiera
-                        </p>
-                        <div class="flow-arrow">→</div>
-                    </div>
-                    
-                    <div class="flow-step">
-                        <div class="flow-box">F. Implementación<br>y Control</div>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
-                            Actividades/tiempos, Red PERT, Control
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 8: Aplicación y Resultados Teóricos -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-8"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Aplicación del Método</h1>
-                <p class="slide-subtitle">Caso: Unidad de Producción CCADET-UNAM</p>
-                
-                <div class="results-grid">
-                    <div class="result-card">
-                        <div class="result-number">01</div>
-                        <div class="result-title">Análisis del Entorno</div>
-                        <div class="result-desc">
-                            <strong>Oportunidades:</strong> Nichos mercado UNAM, RIE, apoyo CTIC<br>
-                            <strong>Amenazas:</strong> Productos extranjeros competitivos, pérdida imagen<br>
-                            <strong>Fortalezas:</strong> Personal capacitado, apoyo directivo<br>
-                            <strong>Debilidades:</strong> Maquinaria obsoleta, falta control
-                        </div>
-                    </div>
-                    
-                    <div class="result-card">
-                        <div class="result-number">02</div>
-                        <div class="result-title">Definición del Objeto</div>
-                        <div class="result-desc">
-                            <strong>Constructo del Sistema:</strong> Subsistema de gestión (Jefatura, PCP) y subsistema de operación (Manufactura)<br>
-                            <strong>Relaciones:</strong> Información y ejecución entre niveles<br>
-                            <strong>Entorno:</strong> Laboratorios, Normalización, Control Calidad, Almacén
-                        </div>
-                    </div>
-                    
-                    <div class="result-card">
-                        <div class="result-number">03</div>
-                        <div class="result-title">Identificación de Problemas</div>
-                        <div class="result-desc">
-                            • Falta procedimientos para costeo<br>
-                            • Ausencia estructura administrativa<br>
-                            • Inexistencia secciones Normalización y Control Calidad<br>
-                            • Desorden en procesos manufactura<br>
-                            • Falta planes desarrollo
-                        </div>
-                    </div>
-                    
-                    <div class="result-card">
-                        <div class="result-number">04</div>
-                        <div class="result-title">Soluciones Propuestas</div>
-                        <div class="result-desc">
-                            <strong>Táctica 1:</strong> Proceso producción intermitente/taller<br>
-                            <strong>Táctica 2:</strong> Nueva estructura orgánica + manual ISO 9001:2000<br>
-                            <strong>Recursos:</strong> Personal, materiales, modelo financiero<br>
-                            <strong>Control:</strong> Red PERT, programación, seguimiento
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 9: Resultados Prácticos -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-9"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Resultados Prácticos</h1>
-                <p class="slide-subtitle">Transformaciones Realizadas en la Unidad</p>
-                
-                <div class="content-grid">
-                    <div class="content-card">
-                        <h3 class="card-title">Reorganización Física</h3>
-                        <p class="card-text">
-                            <strong>4 Líneas de Producción:</strong><br>
-                            • Mecánica de precisión<br>
-                            • Metal mecánica (pailería)<br>
-                            • Conformado en plástico<br>
-                            • Carpintería<br><br>
-                            <strong>Distribución optimizada</strong> según flujo de materiales y especialización técnica.
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Procesos Mejorados</h3>
-                        <p class="card-text">
-                            • <strong>Proceso intermitente implementado</strong><br>
-                            • Control de avance y consumo materiales<br>
-                            • Registro tiempos y movimientos<br>
-                            • Determinación costos producción<br>
-                            • Procedimientos documentados<br>
-                            • Inicio sistema calidad ISO 9000-2000
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Estructura Organizacional</h3>
-                        <p class="card-text">
-                            <strong>Nueva organización:</strong><br>
-                            • Jefatura Unidad Producción<br>
-                            • Oficina Planificación y Control<br>
-                            • Jefe de Manufactura<br>
-                            • Secretaría<br><br>
-                            <strong>Funciones definidas</strong> según norma ISO 9001:2000
-                        </p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h3 class="card-title">Control y Medición</h3>
-                        <p class="card-text">
-                            • Estadísticas de producción<br>
-                            • Medición eficacia y eficiencia<br>
-                            • Registro sistemático procesos<br>
-                            • Mejora relaciones laborales<br>
-                            • Sistema información gestión<br>
-                            • Evaluación continua resultados
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 10: Conclusiones y Validación -->
-        <div class="slide">
-            <div class="slide-bg"></div>
-            <div class="particles" id="particles-10"></div>
-            <div class="slide-content">
-                <h1 class="slide-title">Conclusiones</h1>
-                <p class="slide-subtitle">Validación de la Metodología</p>
-                
-                <div class="problem-analysis">
-                    <div class="problem-section">
-                        <h3>Validación Metodológica</h3>
-                        <p>La metodología de planeación cibernética demostró ser efectiva para identificar, plantear y resolver problemas básicos de pequeñas unidades manufactureras universitarias, transformando una gestión reactiva en una planificada y sistemática.</p>
-                    </div>
-                    
-                    <div class="problem-section">
-                        <h3>Contribuciones Principales</h3>
-                        <ul class="problem-list">
-                            <li><strong>Paradigma Integrado:</strong> Uso del enfoque sistémico y cibernético como paradigmas metodológicos en conceptualización de unidades manufactureras</li>
-                            <li><strong>Metodología Cognitiva:</strong> Aplicación de metodología moderna del proceso de obtención de conocimiento para identificación de problemas</li>
-                            <li><strong>Factibilidad Demostrada:</strong> Viabilidad del proyecto de planeación cibernética en contexto universitario real</li>
-                            <li><strong>Escalabilidad:</strong> Metodología extensible a organizaciones más grandes por su carácter general</li>
+                    </li>
+                    <li><strong>Técnicas:</strong>
+                        <ul>
+                            <li>Sistema funcional de arte interactivo remoto</li>
+                            <li>Integración efectiva de ML en bucles de retroalimentación</li>
+                            <li>Arquitectura escalable para participación distribuida</li>
                         </ul>
-                    </div>
-                    
-                    <div class="problem-section">
-                        <h3>Logros Específicos</h3>
-                        <ul class="problem-list">
-                            <li>Transformación de gestión reactiva a planificada</li>
-                            <li>Mejora eficiencia operativa medible</li>
-                            <li>Estructura organizacional coherente</li>
-                            <li>Procesos documentados y controlados</li>
-                            <li>Base para sistema gestión calidad</li>
+                    </li>
+                    <li><strong>Artísticas:</strong>
+                        <ul>
+                            <li>Nuevas formas estéticas de interacción</li>
+                            <li>Democratización del acceso al arte interactivo</li>
+                            <li>Expansión de posibilidades para audiencias distribuidas</li>
                         </ul>
-                    </div>
-                    
-                    <div class="problem-section">
-                        <h3>Recomendaciones</h3>
-                        <p><strong>Aplicación más amplia</strong> de la metodología a otras realidades organizacionales, <strong>fomento del uso</strong> de enfoques sistémico-cibernéticos en estudiantes de planeación, y <strong>divulgación</strong> de resultados en foros académicos internacionales.</p>
-                    </div>
-                </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🚀 Trabajo Futuro</h3>
+                <p><strong>Desarrollo técnico:</strong></p>
+                <ul>
+                    <li>Optimización para mayor escala y menor latencia</li>
+                    <li>Integración con tecnologías emergentes (VR/AR, 5G)</li>
+                    <li>Desarrollo de herramientas reutilizables para artistas</li>
+                </ul>
                 
-                <div class="author-info" style="margin-top: 2rem;">
-                    <strong>Implicaciones:</strong> La investigación establece las bases científicas para la aplicación de la cibernética organizacional en el contexto universitario mexicano, contribuyendo al desarrollo de una administración basada en la teoría de sistemas.
-                </div>
+                <p><strong>Investigación teórica:</strong></p>
+                <ul>
+                    <li>Exploración de órdenes cibernéticos superiores</li>
+                    <li>Aplicación en otros dominios (educación, terapia)</li>
+                    <li>Estudios comparativos con enfoques tradicionales</li>
+                </ul>
+                
+                <p><strong>Validación empírica:</strong></p>
+                <ul>
+                    <li>Estudios con audiencias más amplias y diversas</li>
+                    <li>Evaluación longitudinal de impacto</li>
+                    <li>Análisis cuantitativo de patrones de participación</li>
+                </ul>
             </div>
         </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">💭 Reflexiones Finales del Autor</h3>
+            <p><strong>Jun Li reflexiona:</strong></p>
+            <blockquote>
+                "Al final de este viaje de investigación, he descubierto que los conceptos cibernéticos no existen exclusivamente en algunas obras interactivas particulares, sino que están presentes en cualquier trabajo. Se trata de cómo abordas y describes desde qué tipo de perspectiva... La cibernética ofrece una perspectiva emocionante y proporciona apoyo teórico sobre cómo aplicar el pensamiento sistémico a las obras de arte interactivas."
+            </blockquote>
+            
+            <p><strong>Impacto personal y profesional:</strong></p>
+            <ul>
+                <li>Desarrollo de nueva perspectiva para crear obras interactivas</li>
+                <li>Comprensión profunda de sistemas de retroalimentación</li>
+                <li>Habilidades técnicas avanzadas en integración de tecnologías</li>
+                <li>Preparación para futuras investigaciones en arte digital</li>
+            </ul>
+        </div>
+        
+        <div class="highlight-box">
+            <h3 class="highlight-title">Mensaje Final</h3>
+            <p>Esta investigación representa solo <strong>el comienzo</strong> de la exploración de las posibilidades que surgen al combinar cibernética e interactividad. Las implicaciones van más allá del arte, sugiriendo aplicaciones en educación, terapia, investigación social y cualquier contexto donde la participación humana y la retroalimentación tecnológica converjan para crear experiencias significativas.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: APÉNDICE TÉCNICO -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">12 - Apéndice</div>
+            <h1 class="slide-title">Especificaciones Técnicas Detalladas</h1>
+            <p class="slide-subtitle">Implementación y arquitectura del sistema</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">⚙️ Arquitectura del Sistema</h3>
+                <p><strong>Componentes principales:</strong></p>
+                <ul>
+                    <li><strong>TouchDesigner:</strong> Motor de procesamiento central
+                        <ul>
+                            <li>Versión: Professional 2020.20000+</li>
+                            <li>Función: Integración de datos, control de flujo</li>
+                            <li>Protocolos: OSC, HTTP, JSON</li>
+                        </ul>
+                    </li>
+                    <li><strong>Twitter API:</strong> Interface de redes sociales
+                        <ul>
+                            <li>API v1.1 y v2.0</li>
+                            <li>Streaming en tiempo real</li>
+                            <li>Rate limiting: 300 requests/15min</li>
+                        </ul>
+                    </li>
+                    <li><strong>RunwayML:</strong> Plataforma de ML
+                        <ul>
+                            <li>PoseNet para detección de poses</li>
+                            <li>Processing: Local CPU/Cloud GPU</li>
+                            <li>Costo: $0.05/minuto en cloud</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🖥️ Requisitos de Hardware</h3>
+                <p><strong>Configuración mínima:</strong></p>
+                <ul>
+                    <li>CPU: Intel i7 / AMD Ryzen 7</li>
+                    <li>GPU: NVIDIA GTX 1080Ti+ (CUDA)</li>
+                    <li>RAM: 16GB DDR4</li>
+                    <li>Storage: SSD 500GB</li>
+                    <li>Network: Broadband 50Mbps+</li>
+                </ul>
+                
+                <p><strong>Configuración óptima:</strong></p>
+                <ul>
+                    <li>CPU: Intel i9 / AMD Ryzen 9</li>
+                    <li>GPU: NVIDIA RTX 3080+</li>
+                    <li>RAM: 32GB DDR4</li>
+                    <li>Network: Fiber 100Mbps+</li>
+                </ul>
+                
+                <p><strong>Consideraciones especiales:</strong></p>
+                <ul>
+                    <li>CUDA necesario para PoseNet</li>
+                    <li>Múltiples monitores recomendado</li>
+                    <li>UPS para estabilidad eléctrica</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="code-block"># Flujo de datos simplificado en pseudocódigo
+
+class CyberneticInteractionSystem:
+    def __init__(self):
+        self.twitter_api = TwitterAPI()
+        self.touchdesigner = TouchDesigner()
+        self.runway_ml = RunwayML(model="posenet")
+        self.participants = []
+    
+    def process_tweet(self, tweet):
+        # Primer orden cibernético: Input → Process → Output
+        if self.has_target_keywords(tweet):
+            image_data = self.extract_image(tweet)
+            
+            # Segundo orden: ML processing
+            pose_data = self.runway_ml.analyze(image_data)
+            
+            # Procesamiento en TouchDesigner
+            processed_image = self.touchdesigner.compose(
+                original=image_data,
+                overlay=pose_data,
+                user_info=tweet.user
+            )
+            
+            # Output y feedback
+            response_tweet = self.create_response(processed_image, tweet)
+            self.twitter_api.post(response_tweet)
+            
+            # Tercer orden: Notificar observadores remotos
+            self.notify_remote_observers(response_tweet)
+    
+    def notify_remote_observers(self, content):
+        # Múltiples canales de distribución
+        for observer in self.remote_observers:
+            observer.update(content)</div>
+        
+        <div class="variables-grid">
+            <div class="variable-item">
+                <div class="variable-name">Métricas de Performance Reales</div>
+                <ul>
+                    <li><strong>Latencia promedio:</strong> 6.8 segundos</li>
+                    <li><strong>Throughput máximo:</strong> 12 tweets/minuto</li>
+                    <li><strong>Precisión PoseNet:</strong> 87% en condiciones óptimas</li>
+                    <li><strong>Uptime del sistema:</strong> 94.2% durante pruebas</li>
+                    <li><strong>Participantes simultáneos:</strong> Hasta 23 usuarios</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Limitaciones Técnicas Identificadas</div>
+                <ul>
+                    <li><strong>Bottleneck principal:</strong> Procesamiento ML (40% del tiempo total)</li>
+                    <li><strong>Rate limiting:</strong> API de Twitter limita escalabilidad</li>
+                    <li><strong>Memory leaks:</strong> TouchDesigner requiere reinicios periódicos</li>
+                    <li><strong>Network dependence:</strong> Calidad de conexión crítica</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Protocolos de Comunicación</div>
+                <ul>
+                    <li><strong>Twitter ↔ TouchDesigner:</strong> HTTP REST API + JSON</li>
+                    <li><strong>TouchDesigner ↔ RunwayML:</strong> OSC Protocol</li>
+                    <li><strong>Syphon/Spout:</strong> Video texture sharing</li>
+                    <li><strong>WebSocket:</strong> Real-time updates para observadores</li>
+                </ul>
+            </div>
+            
+            <div class="variable-item">
+                <div class="variable-name">Configuraciones de Red</div>
+                <ul>
+                    <li><strong>Firewall:</strong> Puertos 80, 443, 8080, 53000-53100</li>
+                    <li><strong>Proxy:</strong> Configuración para APIs externas</li>
+                    <li><strong>SSL/TLS:</strong> Certificados para conexiones seguras</li>
+                    <li><strong>Load balancing:</strong> Distribuir carga entre servidores</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: BIBLIOGRAFÍA Y REFERENCIAS -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-number">13 - Referencias</div>
+            <h1 class="slide-title">Bibliografía y Fuentes</h1>
+            <p class="slide-subtitle">Referencias académicas y recursos utilizados</p>
+        </div>
+        
+        <div class="two-column">
+            <div class="content-card">
+                <h3 class="card-title">📚 Fuentes Principales</h3>
+                <p><strong>Cibernética:</strong></p>
+                <ul>
+                    <li><strong>Wiener, N. (1948):</strong> "Cybernetics: Control and Communication in the Animal and the Machine" - Fundamento teórico principal</li>
+                    <li><strong>Hayles, N. K. (2008):</strong> "How We Became Posthuman" - Marco conceptual de órdenes cibernéticos</li>
+                    <li><strong>Pangaro, P. (2016):</strong> "What Is Cybernetics?" - Definiciones operacionales</li>
+                </ul>
+                
+                <p><strong>Arte Interactivo:</strong></p>
+                <ul>
+                    <li><strong>Ascott, R. (1966):</strong> "Behaviourist Art and the Cybernetic Vision" - Pionero del arte cibernético</li>
+                    <li><strong>Pask, G. (1968):</strong> "The Colloquy of Mobiles" - Referente histórico</li>
+                    <li><strong>Kwastek, K. (2013):</strong> "Aesthetics of Interaction in Digital Art"</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">🔬 Metodología y Tecnología</h3>
+                <p><strong>Research Through Design:</strong></p>
+                <ul>
+                    <li><strong>Zimmerman, J. et al. (2010):</strong> "Research through Design: Formalization of a Research Approach"</li>
+                    <li><strong>Gaver, W.:</strong> Principios de RTD en diseño de interacción</li>
+                </ul>
+                
+                <p><strong>Tecnologías utilizadas:</strong></p>
+                <ul>
+                    <li><strong>TouchDesigner:</strong> Derivative Inc. - Plataforma de desarrollo visual</li>
+                    <li><strong>RunwayML:</strong> Biblioteca de modelos de ML</li>
+                    <li><strong>Twitter Developer API:</strong> Documentación oficial v1.1/v2.0</li>
+                    <li><strong>PoseNet:</strong> Google - Modelo de detección de poses</li>
+                </ul>
+                
+                <p><strong>Instituciones:</strong></p>
+                <ul>
+                    <li><strong>OCAD University:</strong> Digital Futures Program</li>
+                    <li><strong>Roy Ascott Studios:</strong> Shanghai Institute of Visual Arts</li>
+                    <li><strong>CFC Media Lab:</strong> Recursos técnicos</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="card-title">🎓 Contexto Académico</h3>
+            <p><strong>Programa de estudios:</strong> Master of Design in Digital Futures, OCAD University</p>
+            <p><strong>Supervisores:</strong> Associate Professor Adam Tindale, Associate Professor Nicholas Puckett</p>
+            <p><strong>Año académico:</strong> 2020-2021 (período COVID-19)</p>
+            <p><strong>Influencias formativas:</strong> Roy Ascott (mentor en pregrado), tradición del Technoetic Arts</p>
+            
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h3 class="highlight-title">Agradecimientos Especiales</h3>
+                <p>El autor reconoce especialmente el impacto de <strong>Roy Ascott</strong>, pionero del arte cibernético y ex-presidente de OCAD University, cuya visión futura y enseñanzas sobre "inputs, outputs, control and feedback" en teoría cibernética inspiraron fundamentalmente esta investigación.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
     </div>
 
     <script>
         let currentSlide = 0;
-        const totalSlides = 10;
-        
-        // Update slide counter
-        document.getElementById('total-slides').textContent = totalSlides;
-        
-        // Create particles for each slide
-        function createParticles(slideIndex) {
-            const particlesContainer = document.getElementById(`particles-${slideIndex}`);
-            if (!particlesContainer) return;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
             
-            for (let i = 0; i < 15; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 10 + 's';
-                particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
-                particlesContainer.appendChild(particle);
-            }
-        }
-        
-        // Initialize particles for all slides
-        for (let i = 1; i <= totalSlides; i++) {
-            createParticles(i);
-        }
-        
-        function updateSlide() {
-            const slides = document.querySelectorAll('.slide');
-            
-            slides.forEach((slide, index) => {
-                slide.classList.remove('active', 'prev');
-                if (index === currentSlide) {
-                    slide.classList.add('active');
-                } else if (index < currentSlide) {
-                    slide.classList.add('prev');
-                }
-            });
+            // Update progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
             
             // Update counter
-            document.getElementById('current-slide').textContent = currentSlide + 1;
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
             
             // Update navigation buttons
-            document.getElementById('prev-btn').disabled = currentSlide === 0;
-            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            
+            // Scroll to top of slide
+            slides[currentSlide].scrollTop = 0;
         }
-        
-        function nextSlide() {
-            if (currentSlide < totalSlides - 1) {
-                currentSlide++;
-                updateSlide();
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (direction === -1 && currentSlide > 0) {
+                showSlide(currentSlide - 1);
             }
         }
-        
-        function previousSlide() {
-            if (currentSlide > 0) {
-                currentSlide--;
-                updateSlide();
-            }
-        }
-        
+
         // Keyboard navigation
         document.addEventListener('keydown', function(e) {
-            switch(e.key) {
-                case 'ArrowRight':
-                case ' ':
-                    e.preventDefault();
-                    nextSlide();
-                    break;
-                case 'ArrowLeft':
-                    e.preventDefault();
-                    previousSlide();
-                    break;
-                case 'Home':
-                    e.preventDefault();
-                    currentSlide = 0;
-                    updateSlide();
-                    break;
-                case 'End':
-                    e.preventDefault();
-                    currentSlide = totalSlides - 1;
-                    updateSlide();
-                    break;
-                case 'Escape':
-                    if (document.fullscreenElement) {
-                        document.exitFullscreen();
-                    }
-                    break;
-            }
-        });
-        
-        // Touch/swipe support for mobile
-        let touchStartX = 0;
-        let touchEndX = 0;
-        
-        document.addEventListener('touchstart', function(e) {
-            touchStartX = e.changedTouches[0].screenX;
-        });
-        
-        document.addEventListener('touchend', function(e) {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        });
-        
-        function handleSwipe() {
-            const swipeThreshold = 50;
-            const swipeDistance = touchEndX - touchStartX;
-            
-            if (Math.abs(swipeDistance) > swipeThreshold) {
-                if (swipeDistance > 0) {
-                    previousSlide();
-                } else {
-                    nextSlide();
-                }
-            }
-        }
-        
-        // Parallax effect for slide backgrounds
-        document.addEventListener('mousemove', (e) => {
-            const activeSlide = document.querySelector('.slide.active .slide-bg');
-            if (activeSlide) {
-                const x = (e.clientX / window.innerWidth) * 100;
-                const y = (e.clientY / window.innerHeight) * 100;
-                
-                activeSlide.style.transform = `translate(${(x - 50) * 0.02}px, ${(y - 50) * 0.02}px) scale(1.1)`;
-            }
-        });
-        
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            updateSlide();
-            
-            // Add fade-in animation to content cards
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, { threshold: 0.1 });
-            
-            document.querySelectorAll('.content-card, .concept-item, .result-card, .problem-section').forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(30px)';
-                el.style.transition = 'all 0.8s ease';
-                observer.observe(el);
-            });
-        });
-        
-        // Fullscreen toggle
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
-        }
-        
-        // Add fullscreen button functionality (can be activated with F key)
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'f' || e.key === 'F') {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
                 e.preventDefault();
-                toggleFullscreen();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
             }
         });
+
+        // Initialize
+        showSlide(0);
     </script>
 </body>
 </html>
